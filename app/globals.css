@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-navy-950: #080f17;
+  --color-navy-900: #0c1922;
+  --color-navy-800: #0f2132;
+  --color-navy-700: #152b40;
+  --color-navy-600: #1c3552;
+  --color-navy-500: #244266;
+  --color-copper-600: #b5662a;
+  --color-copper-500: #cc7733;
+  --color-copper-400: #d4853a;
+  --color-copper-300: #e09a55;
+  --color-copper-200: #edb87a;
+  --color-cream-50: #faf9f6;
+  --color-cream-100: #f4f2ec;
+  --color-slate-muted: #8a9bae;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: #ffffff;
+    color: #0c1922;
+    font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .section-padding {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  .container-max {
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
 }
